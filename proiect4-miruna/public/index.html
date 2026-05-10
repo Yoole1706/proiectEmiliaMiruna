@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proiect 4 – Sortarea Numelor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Sortarea Numelor</h1>
+    <p class="subtitle">Proiect 4 – Tehnologii Web</p>
+  </header>
+
+  <main class="container">
+    <section class="card" id="input-section" aria-labelledby="input-title">
+      <h2 id="input-title">Adaugă Nume</h2>
+      <p class="hint">Format: <code>Nume, Prenume</code> (ex. Jones, Chris)</p>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-single" id="tab-single-btn">Un nume</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-bulk" id="tab-bulk-btn">Mai multe</button>
+      </div>
+
+      <div id="tab-single" role="tabpanel" aria-labelledby="tab-single-btn">
+        <form id="add-form" novalidate>
+          <div class="field-row">
+            <label for="name-input" class="sr-only">Introdu un nume</label>
+            <input
+              id="name-input"
+              type="text"
+              placeholder="ex. Jones, Chris"
+              autocomplete="off"
+              aria-label="Introdu un nume în formatul Nume, Prenume"
+            />
+            <button type="submit" class="btn btn-primary">Adaugă</button>
+          </div>
+          <p id="input-error" class="error-msg" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="tab-bulk" role="tabpanel" aria-labelledby="tab-bulk-btn" hidden>
+        <label for="bulk-input" class="hint">Un nume pe linie, format <code>Nume, Prenume</code></label>
+        <textarea
+          id="bulk-input"
+          class="bulk-textarea"
+          rows="6"
+          placeholder="Jones, Chris&#10;Jones, Aaron&#10;Swift, Geoffrey"
+          aria-label="Introdu mai multe nume, câte unul pe linie"
+          spellcheck="false"
+        ></textarea>
+        <div class="field-row bulk-row">
+          <span id="bulk-status" class="hint" aria-live="polite"></span>
+          <button id="bulk-add-btn" class="btn btn-primary">Adaugă toate</button>
+        </div>
+        <p id="bulk-error" class="error-msg" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="list-header">
+        <h3>Listă curentă <span id="count-badge" class="badge">0</span></h3>
+        <button id="clear-btn" class="btn btn-ghost btn-sm" title="Șterge toate">Golește</button>
+      </div>
+      <ol id="name-list" class="name-list" aria-live="polite" aria-label="Lista de nume introduse"></ol>
+
+      <div class="action-row">
+        <button id="load-defaults-btn" class="btn btn-ghost btn-sm">Încarcă exemple</button>
+        <button id="sort-btn" class="btn btn-accent" disabled>Sortează</button>
+      </div>
+    </section>
+
+    <section class="card" id="output-section" aria-labelledby="output-title">
+      <h2 id="output-title">Rezultat Sortat</h2>
+
+      <pre id="output-preview" class="output-box" aria-live="polite" aria-label="Lista sortată">
+Apasă „Sortează" pentru a vedea rezultatul.
+      </pre>
+
+      <div class="action-row">
+        <button id="save-btn" class="btn btn-primary" disabled>Salvează fișier</button>
+        <button id="download-btn" class="btn btn-ghost" disabled>Descarcă .txt</button>
+      </div>
+      <p id="save-msg" class="success-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card full-width" id="files-section" aria-labelledby="files-title">
+      <div class="files-header">
+        <h2 id="files-title">Fișiere Salvate</h2>
+        <button id="refresh-files-btn" class="btn btn-ghost btn-sm">Reîncarcă</button>
+      </div>
+      <ul id="files-list" class="files-list" aria-label="Lista fișierelor salvate pe server">
+        <li class="empty-state">Nu există fișiere salvate încă.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Proiect 4 · Tehnologii Web · 2026 · Miruna</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
